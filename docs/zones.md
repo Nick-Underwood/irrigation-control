@@ -1,10 +1,8 @@
-# Synthetic zone inventory
+# Example zones
 
-These are fictional examples, not an inventory of an installation.
-
-| Logical zone | Hardware class | Example limits |
+| Zone | Hardware | Rule |
 | --- | --- | --- |
-| `demo-bed-a` | Drip irrigation | One run at a time; site-specific maximum runtime |
-| `demo-container-b` | Independent valve | Skip when disabled; keep a local manual stop |
+| `demo-bed-a` | Drip line | Run by itself and cap the run time. |
+| `demo-container-b` | Standalone valve | Skip it when disabled. Keep a manual stop. |
 
-For each zone, record the hardware class, logical ID, controlling scheduler, allowed window, maximum run length, and required sensors. Store private entity mappings, physical locations, and real schedules outside this public repository. Test missing or stale input as well as the normal watering cycle.
+For each zone, write down what controls it, when it can run, how long it can run, and what sensor readings it needs. Keep the actual entity IDs in your Home Assistant config. Test what happens when a sensor goes offline.

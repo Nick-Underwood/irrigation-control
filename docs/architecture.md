@@ -1,14 +1,10 @@
-# Architecture
+# How it fits together
 
-1. A demand calculator combines weather observations with zone characteristics to recommend a run duration. Treat the recommendation as data, not as a command.
-2. A scheduler assigns eligible zones to permissible windows and applies runtime limits. Keep only one scheduling authority per valve to prevent duplicate runs.
-3. Home Assistant owns actuation, status, and local safety checks. It should reject a request when an explicit inhibit is active or when an input required for safe operation is missing.
-4. A planning application may propose zone configuration and read back status. Use stable logical zone IDs and map them to actual entities only in private deployment configuration. Keep runtime status separate from desired configuration, and reconcile mismatches rather than echoing updates back indefinitely.
+- The calculator uses the weather and zone settings to suggest a run time. It doesn't open valves.
+- The scheduler picks a time and caps the run length. Give each valve one scheduler so it doesn't run twice.
+- Home Assistant controls the valves and checks that it's safe to run. If a required reading is missing or a stop is active, skip the run.
+- The planner can suggest changes and read current status. Map zone names to actual entities in your Home Assistant setup.
 
-## Operating safeguards
+Keep a manual stop and a seasonal shutoff. Cap how many valves can run at once. If a valve is unavailable, don't assume it's closed.
 
-- Keep manual stop and seasonal disable available independently of the planner.
-- Enforce maximum duration and account for hardware limits on simultaneous zones.
-- Handle stale weather data and unavailable devices explicitly; do not assume an unavailable device is off.
-- Preserve enough status to distinguish queued, started, stopped, skipped, and failed runs.
-- Validate with simulated demands, stale inputs, and duplicate requests before enabling hardware. Review the scheduler and controller independently so their schedules cannot overlap unintentionally.
+Before turning on the hardware, test a normal run, a duplicate request, and missing or stale sensor data. Track whether each run was queued, started, stopped, skipped, or failed.

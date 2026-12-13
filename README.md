@@ -1,8 +1,8 @@
 # Irrigation Control
 
-A public reference design for coordinating irrigation in Home Assistant. Weather-driven demand calculation, schedule execution, and garden planning have separate responsibilities. This repository documents the design; it is not a deployable configuration or a live controller.
+Notes on setting up irrigation with Home Assistant. A calculator figures out how much water a zone needs, a scheduler picks when to run it, and Home Assistant controls the valves.
 
-- [Architecture](docs/architecture.md): information flow, ownership boundaries, and operating safeguards.
-- [Synthetic zone inventory](docs/zones.md): examples for designing a zone inventory without sharing site details.
+- [How it fits together](docs/architecture.md)
+- [Example zone list](docs/zones.md)
 
-All zones, schedules, and identifiers in this publication are illustrative. Use your own explicit mappings and verify the behavior without actuating hardware before trying a live installation.
+This repo has the design, not a ready-to-run config.
